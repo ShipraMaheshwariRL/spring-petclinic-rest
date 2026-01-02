@@ -15,6 +15,8 @@
  */
 package org.springframework.samples.petclinic.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.dao.DataAccessException;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.orm.ObjectRetrievalFailureException;
@@ -44,6 +46,7 @@ public class ClinicServiceImpl implements ClinicService {
     private final VisitRepository visitRepository;
     private final SpecialtyRepository specialtyRepository;
     private final PetTypeRepository petTypeRepository;
+    private final ClinicService clinicService;
 
     public ClinicServiceImpl(
         PetRepository petRepository,
@@ -51,13 +54,15 @@ public class ClinicServiceImpl implements ClinicService {
         OwnerRepository ownerRepository,
         VisitRepository visitRepository,
         SpecialtyRepository specialtyRepository,
-        PetTypeRepository petTypeRepository) {
+        PetTypeRepository petTypeRepository,
+        @Lazy ClinicService clinicService) {
         this.petRepository = petRepository;
         this.vetRepository = vetRepository;
         this.ownerRepository = ownerRepository;
         this.visitRepository = visitRepository;
         this.specialtyRepository = specialtyRepository;
         this.petTypeRepository = petTypeRepository;
+        this.clinicService = clinicService;
     }
 
     @Override
@@ -195,7 +200,7 @@ public class ClinicServiceImpl implements ClinicService {
     @Override
     @Transactional
     public void savePet(Pet pet) throws DataAccessException {
-        pet.setType(findPetTypeById(pet.getType().getId()));
+        pet.setType(clinicService.findPetTypeById(pet.getType().getId()));
         petRepository.save(pet);
     }
 

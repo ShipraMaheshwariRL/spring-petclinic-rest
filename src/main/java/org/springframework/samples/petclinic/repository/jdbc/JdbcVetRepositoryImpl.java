@@ -112,6 +112,10 @@ public class JdbcVetRepositoryImpl implements VetRepository {
 					vet_params,
 					BeanPropertyRowMapper.newInstance(Vet.class));
 
+			if (vet == null) {
+				throw new ObjectRetrievalFailureException(Vet.class, id);
+			}
+
 			final List<Specialty> specialties = this.namedParameterJdbcTemplate.query(
 					"SELECT id, name FROM specialties", vet_params, BeanPropertyRowMapper.newInstance(Specialty.class));
 

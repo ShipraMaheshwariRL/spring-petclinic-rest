@@ -115,8 +115,7 @@ public class JdbcPetTypeRepositoryImpl implements PetTypeRepository {
 	public void delete(PetType petType) throws DataAccessException {
 		Map<String, Object> pettype_params = new HashMap<>();
 		pettype_params.put("id", petType.getId());
-		List<Pet> pets = new ArrayList<Pet>();
-		pets = this.namedParameterJdbcTemplate.
+		List<Pet> pets = this.namedParameterJdbcTemplate.
     			query("SELECT pets.id, name, birth_date, type_id, owner_id FROM pets WHERE type_id=:id",
     			pettype_params,
     			BeanPropertyRowMapper.newInstance(Pet.class));
@@ -124,8 +123,7 @@ public class JdbcPetTypeRepositoryImpl implements PetTypeRepository {
 		for (Pet pet : pets){
 			Map<String, Object> pet_params = new HashMap<>();
 			pet_params.put("id", pet.getId());
-			List<Visit> visits = new ArrayList<Visit>();
-			visits = this.namedParameterJdbcTemplate.query(
+			List<Visit> visits = this.namedParameterJdbcTemplate.query(
 		            "SELECT id, pet_id, visit_date, description FROM visits WHERE pet_id = :id",
 		            pet_params,
 		            BeanPropertyRowMapper.newInstance(Visit.class));
